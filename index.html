@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynapharm Q&A Flashcards</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .flashcard-container {
+            perspective: 1000px;
+            margin-bottom: 30px;
+        }
+
+        .flashcard {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .flashcard-front {
+            background: white;
+            color: #333;
+        }
+
+        .flashcard-back {
+            background: #667eea;
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-content {
+            font-size: 1.3rem;
+            line-height: 1.6;
+        }
+
+        .question-label {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1rem;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .answer-label {
+            font-weight: bold;
+            color: #f0f0f0;
+            font-size: 1rem;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-prev {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-next {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-flip {
+            background: #764ba2;
+            color: white;
+            flex-grow: 1;
+        }
+
+        .counter {
+            color: white;
+            font-size: 1.2rem;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .hint {
+            color: white;
+            text-align: center;
+            margin-top: 20px;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .flashcard {
+                height: 350px;
+            }
+
+            .flashcard-content {
+                font-size: 1.1rem;
+            }
+
+            .btn {
+                padding: 12px 24px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .flashcard {
+                height: 300px;
+            }
+
+            .flashcard-content {
+                font-size: 1rem;
+                padding: 20px;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+
+            .btn-flip {
+                order: -1;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Dynapharm Q&A Flashcards</h1>
+        
+        <div class="counter">
+            <span id="current">1</span> / <span id="total">0</span>
+        </div>
+
+        <div class="flashcard-container">
+            <div class="flashcard" id="flashcard">
+                <div class="flashcard-face flashcard-front">
+                    <div>
+                        <div class="question-label">Question</div>
+                        <div class="flashcard-content" id="question"></div>
+                    </div>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                    <div>
+                        <div class="answer-label">Answer</div>
+                        <div class="flashcard-content" id="answer"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-prev" id="prevBtn">← Previous</button>
+            <button class="btn btn-flip" id="flipBtn">Flip Card</button>
+            <button class="btn btn-next" id="nextBtn">Next →</button>
+        </div>
+
+        <div class="hint">💡 Click the card or press SPACE to flip</div>
+    </div>
+
+    <script>
+        // Dynapharm Q&A data
+        const flashcards = [
+            {
+                question: "What is Dynapharm?",
+                answer: "Dynapharm is a leading health and wellness company that manufactures and distributes natural health products, food supplements, and personal care products using traditional African herbs and modern technology."
+            },
+            {
+                question: "When was Dynapharm established?",
+                answer: "Dynapharm was established in 2003 in Kenya and has since expanded to multiple countries across Africa and beyond."
+            },
+            {
+                question: "What is the business model of Dynapharm?",
+                answer: "Dynapharm operates on a network marketing (MLM) business model, allowing independent distributors to sell products and build their own sales teams while earning commissions."
+            },
+            {
+                question: "What types of products does Dynapharm offer?",
+                answer: "Dynapharm offers a wide range of products including: food supplements, herbal medicines, personal care products, beauty products, household items, and wellness solutions made from natural ingredients."
+            },
+            {
+                question: "What is DI-GROW and what is it used for?",
+                answer: "DI-GROW is one of Dynapharm's popular products, a natural herbal supplement designed to support overall health and wellness. It contains a blend of herbs known for their nutritional and medicinal properties."
+            },
+            {
+                question: "What are the core values of Dynapharm?",
+                answer: "Dynapharm's core values include: Quality (providing high-quality natural products), Innovation (combining traditional wisdom with modern science), Integrity (honest business practices), and Empowerment (helping people achieve financial independence)."
+            },
+            {
+                question: "How does Dynapharm ensure product quality?",
+                answer: "Dynapharm maintains strict quality control measures, including using certified manufacturing facilities, following GMP (Good Manufacturing Practice) standards, and conducting rigorous product testing."
+            },
+            {
+                question: "In which countries does Dynapharm operate?",
+                answer: "Dynapharm operates in multiple African countries including Kenya, Uganda, Tanzania, Rwanda, Zambia, Malawi, South Africa, Nigeria, Ghana, and has expanded to other regions as well."
+            },
+            {
+                question: "What are the benefits of becoming a Dynapharm distributor?",
+                answer: "Benefits include: flexible working hours, potential for unlimited income, personal development training, health benefits from products, opportunity to help others improve their health, and building a sustainable business."
+            },
+            {
+                question: "What is the philosophy behind Dynapharm products?",
+                answer: "Dynapharm's philosophy is based on 'Nature's Way to Better Health' - using natural, herbal ingredients sourced from traditional African medicine combined with modern scientific research to create effective health solutions."
+            },
+            {
+                question: "How does Dynapharm support its distributors?",
+                answer: "Dynapharm provides comprehensive support including: product training, business training, marketing materials, ongoing mentorship, recognition programs, and rewards for achievement."
+            },
+            {
+                question: "What makes Dynapharm products unique?",
+                answer: "Dynapharm products are unique because they combine traditional African herbal knowledge with modern technology, use natural ingredients, are affordable, and are designed specifically for African health needs."
+            },
+            {
+                question: "What is the compensation plan in Dynapharm?",
+                answer: "Dynapharm offers a multi-level compensation plan that includes retail profits, direct bonuses, group bonuses, leadership bonuses, and various incentives including trips, cars, and recognition awards."
+            },
+            {
+                question: "What health conditions do Dynapharm products address?",
+                answer: "Dynapharm products address various health concerns including: immune system support, digestive health, skin conditions, joint health, weight management, energy boost, detoxification, and general wellness."
+            },
+            {
+                question: "What is Dynapharm's vision for the future?",
+                answer: "Dynapharm's vision is to become the leading natural health and wellness company in Africa and beyond, improving lives through quality products while creating economic opportunities for distributors across the continent."
+            }
+        ];
+
+        let currentCard = 0;
+        let isFlipped = false;
+
+        // DOM elements
+        const flashcard = document.getElementById('flashcard');
+        const questionEl = document.getElementById('question');
+        const answerEl = document.getElementById('answer');
+        const currentEl = document.getElementById('current');
+        const totalEl = document.getElementById('total');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const flipBtn = document.getElementById('flipBtn');
+
+        // Initialize
+        function init() {
+            totalEl.textContent = flashcards.length;
+            loadCard();
+        }
+
+        // Load current card
+        function loadCard() {
+            const card = flashcards[currentCard];
+            questionEl.textContent = card.question;
+            answerEl.textContent = card.answer;
+            currentEl.textContent = currentCard + 1;
+            
+            // Reset flip state
+            if (isFlipped) {
+                flipCard();
+            }
+            
+            // Update button states
+            prevBtn.disabled = currentCard === 0;
+            nextBtn.disabled = currentCard === flashcards.length - 1;
+            
+            prevBtn.style.opacity = currentCard === 0 ? '0.5' : '1';
+            nextBtn.style.opacity = currentCard === flashcards.length - 1 ? '0.5' : '1';
+        }
+
+        // Flip card
+        function flipCard() {
+            flashcard.classList.toggle('flipped');
+            isFlipped = !isFlipped;
+        }
+
+        // Next card
+        function nextCard() {
+            if (currentCard < flashcards.length - 1) {
+                currentCard++;
+                loadCard();
+            }
+        }
+
+        // Previous card
+        function prevCard() {
+            if (currentCard > 0) {
+                currentCard--;
+                loadCard();
+            }
+        }
+
+        // Event listeners
+        flipBtn.addEventListener('click', flipCard);
+        flashcard.addEventListener('click', flipCard);
+        nextBtn.addEventListener('click', nextCard);
+        prevBtn.addEventListener('click', prevCard);
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            switch(e.key) {
+                case ' ':
+                case 'Enter':
+                    e.preventDefault();
+                    flipCard();
+                    break;
+                case 'ArrowRight':
+                    nextCard();
+                    break;
+                case 'ArrowLeft':
+                    prevCard();
+                    break;
+            }
+        });
+
+        // Initialize the app
+        init();
+    </script>
+</body>
+</html>
