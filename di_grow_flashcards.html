@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D.I. Grow Fertilizer Flashcards</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f0f0f0; padding: 20px; }
+        .flashcard-container { display: flex; flex-wrap: wrap; justify-content: center; }
+        .flashcard { width: 300px; height: 200px; margin: 15px; perspective: 1000px; cursor: pointer; }
+        .flashcard-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
+        .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+        .flashcard-front, .flashcard-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+        .flashcard-front { background-color: #4CAF50; color: white; }
+        .flashcard-back { background-color: #ffffff; color: black; transform: rotateY(180deg); }
+    </style>
+</head>
+<body>
+    <h1>D.I. Grow Fertilizer Flashcards</h1>
+    <p>Click on a card to reveal the answer.</p>
+    <div class="flashcard-container">
+        <!-- Card 1 -->
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <p>What is D.I. Grow?</p>
+                </div>
+                <div class="flashcard-back">
+                    <p>A liquid organic foliar fertilizer extracted from Acadian Seaweed, rich in macro and micro elements, growth stimulants, chelated micro nutrients, humic acid, etc.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <p>What are the two types of D.I. Grow?</p>
+                </div>
+                <div class="flashcard-back">
+                    <p>D.I. Grow Green (for vegetative phase, also suitable for animals, poultry, and fish) and D.I. Grow Red (for flower and fruit bearing plants).</p>
+                </div>
+            </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <p>What sizes does D.I. Grow come in?</p>
+                </div>
+                <div class="flashcard-back">
+                    <p>250ml, 1 Litre, and 4 Litres.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <p>Who manufactures D.I. Grow?</p>
+                </div>
+                <div class="flashcard-back">
+                    <p>DynapharmLab Associate Sdn Bhd, a member of Dynapharm Group.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Card 5 -->
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <p>What are some benefits of D.I. Grow for plants?</p>
+                </div>
+                <div class="flashcard-back">
+                    <p>Boosts yields, acts as soil conditioner, compatible with fungicides and pesticides, non-toxic, environmentally friendly.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Card 6 -->
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <p>What application methods are used for D.I. Grow?</p>
+                </div>
+                <div class="flashcard-back">
+                    <p>Foliar spray, injection (for bananas), tugal (flushing) method, drilling method (for big trees), root infusion.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Card 7 -->
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <p>How is D.I. Grow used for animals like cows?</p>
+                </div>
+                <div class="flashcard-back">
+                    <p>Mixed into drinking water or feed; e.g., for big cattle: 1 tablespoon D.I. Grow Green + 5 liters water + 1 handful salt, once a day.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Card 8 -->
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <p>What benefits does D.I. Grow provide for livestock?</p>
+                </div>
+                <div class="flashcard-back">
+                    <p>Increases appetite, encourages growth, time efficiency, disease immunity, increases biological value of feed, increases profit.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Card 9 -->
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <p>In which countries is D.I. Grow distributed?</p>
+                </div>
+                <div class="flashcard-back">
+                    <p>Malaysia, Indonesia, Brunei, Singapore, USA, Philippines, Thailand, Uganda, Kenya, Tanzania, D.R. Congo, Rwanda, Zambia, Mali, Burundi, Sierra Leone, Mozambique, etc.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Card 10 -->
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <p>Why is D.I. Grow considered better than chemical fertilizers?</p>
+                </div>
+                <div class="flashcard-back">
+                    <p>It addresses soil degradation from overuse of chemicals, provides balanced nutrients, improves soil structure, and is organic.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // No additional JS needed as onclick is handled inline
+    </script>
+</body>
+</html>
