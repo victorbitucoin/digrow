@@ -5,7 +5,7 @@ This repository contains an interactive HTML flashcard application for D.I. Grow
 
 ## Repository Structure
 - `di_grow_flashcards.html` - Main flashcard application (HTML, CSS, and JavaScript)
-- `README.md` - Project documentation
+- `README.md` - Brief project description
 
 ## Technology Stack
 - Pure HTML5
@@ -16,7 +16,7 @@ This repository contains an interactive HTML flashcard application for D.I. Grow
 
 ### HTML
 - Use semantic HTML5 elements
-- Maintain proper indentation (4 spaces)
+- Use consistent indentation (currently 4 spaces)
 - Keep inline styles minimal; prefer CSS in `<style>` blocks
 - Ensure accessibility with proper `lang` attributes and meta tags
 
